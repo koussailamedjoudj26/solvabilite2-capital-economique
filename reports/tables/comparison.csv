@@ -1,0 +1,14 @@
+module,risk,standard,internal
+market,Taux d'intérêt,55.019,70.383
+market,Actions,159.83,167.94
+market,Immobilier,75,55.807
+market,Marges des entreprises,108.59,137.96
+market,Marges souveraines,0,89.391
+market,Change,22.5,19.214
+life,Mortalité et longévité,64.856,22.847
+life,Rachats,45.107,39.501
+life,Frais,16.81,17.771
+life,Pandémie,14.67,12.948
+non_life,Primes et réserves,396.63,283.98
+non_life,Catastrophes,60.178,62.688
+counterparty,Contrepartie,26.922,20.504

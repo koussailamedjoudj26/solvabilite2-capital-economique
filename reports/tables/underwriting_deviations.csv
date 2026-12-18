@@ -1,0 +1,9 @@
+line,kind,volume,standard,own,retained
+motor_liability,premium,310,0.08,0.050085,0.057863
+motor_liability,reserve,720,0.09,0.029385,0.045145
+motor_other,premium,270,0.08,,0.08
+motor_other,reserve,55,0.08,,0.08
+property,premium,360,0.064,,0.064
+property,reserve,230,0.1,,0.1
+general_liability,premium,110,0.112,0.10708,0.10836
+general_liability,reserve,330,0.11,0.12055,0.11781

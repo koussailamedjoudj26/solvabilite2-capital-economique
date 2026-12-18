@@ -1,0 +1,7 @@
+step,bscr,scr,risk_margin,own_funds,ratio
+Règles actuelles,622.28,581.87,115.73,851.12,1.4627
+Corrélation taux-spread,622.28,581.87,115.73,851.12,1.4627
+Ajustement symétrique,622.28,581.87,115.73,851.12,1.4627
+Périls naturels,625.2,584.78,115.91,850.93,1.4551
+Marge de risque,625.2,584.78,77.367,889.48,1.5211
+Chocs de taux et extrapolation,629.85,589.43,77.344,889.74,1.5095

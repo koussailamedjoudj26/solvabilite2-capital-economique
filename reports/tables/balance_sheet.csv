@@ -1,0 +1,20 @@
+side,item,amount
+actif,sovereign_fr,1420
+actif,sovereign_core,480
+actif,corporate_aa,310
+actif,corporate_a,640
+actif,corporate_bbb,460
+actif,equity_type1,300
+actif,equity_type2,80
+actif,property,300
+actif,cash,120
+actif,recoverables,150
+actif,receivables,110
+passif,annuities,977.98
+passif,term_assurance,-51.332
+passif,savings,838.56
+passif,non_life,1387.9
+passif,other,160
+passif,deferred_tax,90
+passif,risk_margin,115.73
+fonds propres,own_funds,851.12

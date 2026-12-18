@@ -1,0 +1,133 @@
+seed: 42
+valuation_date: 2026-11-30
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  reference: data/reference
+  reports: reports
+
+data:
+  ecb_url: https://data-api.ecb.europa.eu/service/data
+  eurostat_url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data
+  fred_url: https://fred.stlouisfed.org/graph/fredgraph.csv
+  cas_url: https://www.casact.org/sites/default/files
+  cas_files:
+    motor_liability: 2026-03/ppauto_pos98-07%20%281%29.csv
+    general_liability: 2026-03/othliab_pos_98-07.csv
+
+curve:
+  ufr: 0.033
+  last_liquid_point: 20
+  convergence_period: 40
+
+# Assureur fictif. Montants en millions d'euros.
+company:
+  bonds:
+    # classe: marge au-dessus de la courbe, échelon de crédit (null : État de l'EEE), montants
+    sovereign_fr: {spread: null, quality: null, amounts: {2: 100, 5: 220, 8: 260, 10: 280, 15: 260, 20: 180, 30: 120}}
+    sovereign_core: {spread: 0.0, quality: null, amounts: {2: 60, 5: 100, 10: 180, 15: 80, 20: 60}}
+    corporate_aa: {spread: 0.0060, quality: 1, amounts: {3: 80, 5: 100, 8: 90, 10: 40}}
+    corporate_a: {spread: 0.0085, quality: 2, amounts: {3: 150, 5: 220, 7: 180, 10: 90}}
+    corporate_bbb: {spread: 0.0130, quality: 3, amounts: {3: 130, 5: 180, 7: 110, 10: 40}}
+  equity_type1: 300
+  equity_type2: 80
+  # Part des actions de type 1 cotée en dollars, sans couverture de change
+  equity_usd: 90
+  property: 300
+  cash:
+    - {name: Banque A, quality: 1, amount: 70}
+    - {name: Banque B, quality: 2, amount: 50}
+  receivables: 110
+  receivables_late: 6
+  other_liabilities: 160
+  deferred_tax_liability: 90
+  tax_rate: 0.2583
+
+  life:
+    expense_inflation: 0.02
+    products:
+      - {name: Rentes F 67, kind: annuity, sex: F, age: 67, amount: 24, expense: 0.5}
+      - {name: Rentes H 67, kind: annuity, sex: M, age: 67, amount: 24, expense: 0.5}
+      - {name: Rentes F 77, kind: annuity, sex: F, age: 77, amount: 14, expense: 0.35}
+      - {name: Rentes H 77, kind: annuity, sex: M, age: 77, amount: 12, expense: 0.3}
+      - {name: Temporaire décès F 45, kind: term, sex: F, age: 45, amount: 4500, term: 15, loading: 0.45, expense: 1.6, lapse: 0.06}
+      - {name: Temporaire décès H 45, kind: term, sex: M, age: 45, amount: 5500, term: 15, loading: 0.45, expense: 2.2, lapse: 0.06}
+      - {name: Épargne garantie F 55, kind: savings, sex: F, age: 55, amount: 450, term: 12, rate: 0.022, expense: 1.6, lapse: 0.05}
+      - {name: Épargne garantie H 55, kind: savings, sex: M, age: 55, amount: 450, term: 12, rate: 0.022, expense: 1.6, lapse: 0.05}
+
+  non_life:
+    # Numéros de segment de l'annexe II du règlement délégué 2015/35. Réserves nettes nominales.
+    lines:
+      motor_liability: {segment: 1, premium: 310, reserve: 720, pattern: [0.30, 0.20, 0.14, 0.10, 0.08, 0.06, 0.05, 0.04, 0.02, 0.01]}
+      motor_other: {segment: 2, premium: 270, reserve: 55, pattern: [0.90, 0.10]}
+      property: {segment: 4, premium: 360, reserve: 230, pattern: [0.62, 0.22, 0.10, 0.06]}
+      general_liability: {segment: 5, premium: 110, reserve: 330, pattern: [0.20, 0.17, 0.14, 0.12, 0.10, 0.08, 0.07, 0.06, 0.04, 0.02]}
+    gross_premium: 1160
+    vehicles: 600000
+    motor_sum_insured: 7000
+    property_sum_insured: 85000
+    residential_sum_insured: 68000
+    fire_concentration: 60
+    # Primes du groupe de risque 4 de l'annexe XI (hors responsabilité civile personnelle)
+    liability_premium: 30
+    liability_limit: 10
+
+  reinsurance:
+    # Tempête et grêle : excédent de sinistre par événement
+    storm_retention: 20
+    storm_limit: 180
+    # Régime des catastrophes naturelles : quote-part puis excédent de perte annuelle
+    natcat_cession: 0.5
+    natcat_stop_loss: 25
+    # Grands sinistres individuels : excédent de sinistre par risque
+    large_loss_retention: 5
+    recoverables:
+      - {name: Réassureur public, quality: 1, amount: 40, natcat: 1.0, other: 0.0}
+      - {name: Réassureur A, quality: 1, amount: 60, natcat: 0.0, other: 0.6}
+      - {name: Réassureur B, quality: 2, amount: 50, natcat: 0.0, other: 0.4}
+
+internal:
+  simulations: 200000
+  chunk: 10000
+  level: 0.995
+  # Début des historiques utilisés pour calibrer les lois marginales
+  history_start: {equity: 1987-01, corporate: 1987-01, sovereign: 1999-01, currency: 1999-01}
+  rate_components: 3
+  # Degrés de liberté minimaux des lois de Student
+  min_degrees: 3.0
+  # Plancher des taux simulés
+  rate_floor: -0.02
+
+  # L'indice européen des logements sous-estime le risque d'un portefeuille concentré de bureaux
+  # et de commerces : volatilité annuelle fixée par jugement.
+  property_volatility: 0.08
+  # Les indices immobiliers réagissent avec retard : leurs corrélations estimées sont trompeuses
+  # (les prix montaient encore en 2022 pendant la hausse des taux). Elles sont fixées par jugement.
+  property_correlations: {equity: 0.5, corporate: -0.4, sovereign: -0.2}
+  # Sensibilité des actions de type 2 à l'indice
+  equity_type2_beta: 1.2
+
+  # Facteurs sans historique propre : jugement d'expert, testés dans les sensibilités
+  life:
+    mortality_level: 0.06
+    lapse_level: 0.25
+    expense_level: 0.04
+    expense_inflation: 0.004
+    mass_lapse: {probability: 0.02, alpha: 2.0, beta: 6.0}
+    pandemic: {probability: 0.04, mean_excess: 0.0007}
+  catastrophe:
+    # Pertes brutes annuelles maximales dépassées une fois tous les 10 ans et tous les 200 ans
+    # Un événement est plafonné à 1 % des sommes assurées : la loi de Pareto n'a pas de maximum
+    storm: {threshold: 8, return_10: 30, return_200: 130, event_limit: 850}
+    natcat: {threshold: 8, return_10: 28, return_200: 120, event_limit: 850}
+  counterparty_correlation: 0.25
+  # Écart-type des pertes sur créances, en proportion du montant
+  receivables_deviation: 0.07
+
+  # Corrélations entre familles de risques (jugement) ; celles de marché sont estimées
+  correlations:
+    same_line_premium_reserve: 0.5
+    rates_reserve: 0.25
+    rates_lapse: 0.35
+    rates_expense: 0.25

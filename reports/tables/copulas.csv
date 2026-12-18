@@ -1,0 +1,6 @@
+copula,var_995,tvar_99,diversification
+Indépendance,298.96,323.15,0.68846
+Gaussienne,450.76,478.48,0.57002
+Student sur les marchés (retenue),453.42,483.46,0.56782
+Student sur tous les risques,471.47,504.67,0.55556
+Comonotonie,1051.6,1105.8,0.13943

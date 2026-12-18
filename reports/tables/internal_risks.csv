@@ -1,0 +1,16 @@
+risk,standalone,contribution,module
+catastrophe,62.688,10.177,non_life
+corporate_spread,137.96,81.746,market
+counterparty,20.504,1.7965,counterparty
+currency,19.214,-4.6989,market
+equity,167.94,115.08,market
+expense,17.771,0.88293,life
+interaction,,0.75664,interaction
+interest,70.383,8.0074,market
+lapse,39.501,2.4189,life
+mortality,22.847,1.6942,life
+pandemic,12.948,0.15738,life
+premium,143.97,66.459,non_life
+property,55.807,26.237,market
+reserve,188.22,100.96,non_life
+sovereign_spread,89.391,41.759,market
